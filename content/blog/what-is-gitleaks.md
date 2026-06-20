@@ -5,7 +5,7 @@ draft: false
 tags: ["gitleaks", "git", "security", "pre-commit"]
 ---
 
-_**Update:** The founders of Gitleaks have now created a new tool for detecting secrets and are calling it **Betterleaks**. Do check it out [here](https://github.com/betterleaks/betterleaks)._
+**Update:** _The founders of Gitleaks have now created a new tool for detecting secrets and are calling it **Betterleaks**. Do check it out [here](https://github.com/betterleaks/betterleaks)._
 
 **Gitleaks** is an open source tool used to detect and prevent secrets (passwords / api-keys) checked-in to your git repository. The main advantage of Gitleaks is that it not only scans your latest source code but also the entire git history identifying any secrets committed to your source code in the past as well.
 
