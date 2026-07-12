@@ -137,4 +137,7 @@ services:
   disqus:
     shortname: akashchandwani-github-io
 outputs:
-  home: ["JSON", "HTML"]
+  home: ["JSON", "HTML", "RSS"]
+  section: ["HTML", "RSS"]
+  taxonomy: ["HTML", "RSS"]
+  term: ["HTML", "RSS"]
