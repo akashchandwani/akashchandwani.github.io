@@ -20,12 +20,12 @@ params:
   keywords: [Blog, Portfolio, PaperMod]
   author: Akash Chandwani
   # author: ["Me", "You"] # multiple authors
-  images: ["<link or path of image for opengraph, twitter-cards>"]
   DateFormat: "January 2, 2006"
   defaultTheme: auto
   disableThemeToggle: false
 
   ShowReadingTime: true
+  ShowFullTextinRSS: true
   ShowShareButtons: true
   ShowPostNavLinks: false
   ShowBreadCrumbs: false
@@ -137,7 +137,7 @@ services:
   disqus:
     shortname: akashchandwani-github-io
 outputs:
-  home: ["JSON", "HTML", "RSS"]
+  home: ["HTML", "RSS", "JSON"]
   section: ["HTML", "RSS"]
   taxonomy: ["HTML", "RSS"]
   term: ["HTML", "RSS"]
