@@ -25,7 +25,6 @@ params:
   disableThemeToggle: false
 
   ShowReadingTime: true
-  ShowFullTextinRSS: true
   ShowShareButtons: true
   ShowPostNavLinks: false
   ShowBreadCrumbs: false
@@ -137,7 +136,7 @@ services:
   disqus:
     shortname: akashchandwani-github-io
 outputs:
-  home: ["HTML", "RSS", "JSON"]
+  home: ["HTML", "JSON"]
   section: ["HTML", "RSS"]
-  taxonomy: ["HTML", "RSS"]
-  term: ["HTML", "RSS"]
+  taxonomy: ["HTML"]
+  term: ["HTML"]
