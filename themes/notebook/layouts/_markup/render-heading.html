@@ -1,0 +1,6 @@
+{{- /* Content headings sit one level below the post title, so a Markdown "#" renders as <h2>.
+  The "#" marker keeps the Markdown level and doubles as the section permalink. CSS draws it from
+  data-marker, so it never reaches summaries, word counts or the search index. */ -}}
+{{- $tag := math.Min 6 (add .Level 1) | int -}}
+<h{{ $tag }} id="{{ .Anchor }}"><a class="hash" href="#{{ .Anchor }}" data-marker="{{ strings.Repeat .Level "#" }}" aria-label="Link to this section"></a>{{ .Text }}</h{{ $tag }}>
+{{- /* keep newline */ -}}

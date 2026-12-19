@@ -3,6 +3,7 @@ title: "Setting Up Essential Data Science Tools"
 date: 2024-08-23T22:02:07+05:30
 draft: false
 tags: ["setup", "python", "anaconda", "jupyter-notebooks", "data-science"]
+series: ["Developer environment"]
 ---
 
 Getting started with data science involves setting up a few key tools. In this guide, we'll walk through the installation of:

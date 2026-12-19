@@ -3,6 +3,7 @@ title: "What is Gitleaks and How to Use It?"
 date: 2022-09-28T23:19:43+05:30
 draft: false
 tags: ["gitleaks", "git", "security", "pre-commit"]
+series: ["Git hygiene"]
 ---
 
 **Update:** _The founders of Gitleaks have now created a new tool for detecting secrets and are calling it **Betterleaks**. Do check it out [here](https://github.com/betterleaks/betterleaks)._
@@ -83,7 +84,7 @@ In the previous scenario we have automated the process of detecting secrets befo
 ### Code Reference:
 `pre-commit-config.yml` file used in step 4.
 
-```yaml
+```yaml {title=".pre-commit-config.yaml"}
 repos:
   - repo: https://github.com/zricethezav/gitleaks
     rev: v8.11.2

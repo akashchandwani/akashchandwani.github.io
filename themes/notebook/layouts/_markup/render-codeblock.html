@@ -1,0 +1,41 @@
+{{- /* Code blocks render in one of two windows, both in the green scheme.
+
+  Shell commands (bash, sh, shell, zsh) open in a terminal: each line gets a "$" prompt drawn by CSS,
+  so copying takes only the commands. Write one command per line; the prompt is not aware of "\" continuations.
+
+  Everything else opens in a vim window: a line-number gutter and a status line.
+
+  Fence attributes:
+    title="file.ext"  names the window (the file name in vim, the window title in the terminal)
+    hl_lines=[2,3]    highlights lines, counted from the first line of the block, as in Hugo
+    linenostart=10    starts the vim gutter at line 10
+  The gutter comes from CSS, so any linenos option is ignored to avoid a second set of numbers.
+  Pass only the override: handing .Options back in makes Hugo parse hl_lines twice and highlight one line too low. */ -}}
+{{- $lang := .Type | default "text" -}}
+{{- $highlighted := transform.HighlightCodeBlock . (dict "linenos" false) -}}
+{{- $title := .Attributes.title -}}
+{{- if in (slice "bash" "sh" "shell" "zsh") $lang -}}
+<figure class="term">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">{{ $title | default $lang }}<span class="sr-only"> commands</span></span>
+  </figcaption>
+  <div class="term-body">
+    {{- $highlighted.Wrapped -}}
+  </div>
+</figure>
+{{- else -}}
+{{- $lines := len (split (strings.TrimRight "\n" .Inner) "\n") -}}
+{{- $start := int (.Options.linenostart | default 1) -}}
+<figure class="vim" style="counter-reset: ln {{ sub $start 1 }}">
+  <div class="vim-buffer">
+    {{- $highlighted.Wrapped -}}
+  </div>
+  <figcaption class="vim-status">
+    <span class="vim-mode" aria-hidden="true">NORMAL</span>
+    <span class="vim-file">{{ with $title }}{{ . }}{{ else }}<span aria-hidden="true">[No Name]</span>{{ end }}</span>
+    <span class="vim-meta"><span class="vim-ft">{{ $lang }}<span class="sr-only"> code</span></span><span class="vim-lines" aria-hidden="true">{{ $lines }}L</span></span>
+  </figcaption>
+</figure>
+{{- end -}}
+{{- /* keep newline */ -}}

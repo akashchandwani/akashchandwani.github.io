@@ -1,0 +1,2 @@
+{{- /* Feed copy of the link hook. It keeps the newline after </a> that the old site emitted, so feed items stay byte-identical. */ -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}{{ if strings.HasPrefix .Destination "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>

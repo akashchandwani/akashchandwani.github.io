@@ -3,6 +3,7 @@ title: "Improving Performance of Your Spring Boot Application With Virtual Threa
 date: 2024-02-12T15:14:28+05:30
 draft: false
 tags: ["virtual-threads", "spring-boot", "throughput", "performance"]
+series: ["Java and Spring"]
 ---
 
 

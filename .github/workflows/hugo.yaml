@@ -32,7 +32,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.137.1
+      # Keep in step with .devcontainer/devcontainer.json and themes/notebook/theme.toml (min_version).
+      HUGO_VERSION: 0.172.3
     steps:
       - name: Install Hugo CLI
         run: |
@@ -41,7 +42,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: recursive
           fetch-depth: 1
       - name: Setup Pages
         id: pages

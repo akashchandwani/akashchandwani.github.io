@@ -1,0 +1,15 @@
+{{- $posts := where site.RegularPages "Section" (site.Params.mainSection | default "blog") -}}
+{{- $index := slice -}}
+{{- range $posts -}}
+  {{- $series := "" -}}
+  {{- with .GetTerms "series" }}{{ $series = (index . 0).LinkTitle }}{{ end -}}
+  {{- $index = $index | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "summary" (.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 190)
+    "content" (.Plain | htmlUnescape | strings.TrimSpace)
+    "tags" (.Params.tags | default slice)
+    "series" $series) -}}
+{{- end -}}
+{{- $index | jsonify -}}

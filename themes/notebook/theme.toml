@@ -1,0 +1,7 @@
+name = "Notebook"
+description = "A terminal-notebook theme for a developer's blog: IBM Plex type, series, a sticky table of contents and automatic light and dark modes."
+min_version = "0.172.0"
+
+[author]
+  name = "Akash Chandwani"
+  homepage = "https://akashchandwani.com/"

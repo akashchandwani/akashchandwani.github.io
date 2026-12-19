@@ -3,6 +3,7 @@ title: "Embracing Code Quality with Pre-Commit Framework"
 date: 2024-01-12T13:05:10+05:30
 draft: false
 tags: ["pre-commit", "hooks", "git"]
+series: ["Git hygiene"]
 ---
 
 In the fast-paced world of software development, maintaining code quality is crucial. One effective way to ensure consistent coding standards and catch issues early in the development process is by using a pre-commit framework. In this blog article, we will explore the benefits and implementation of the pre-commit framework to streamline your development workflow.

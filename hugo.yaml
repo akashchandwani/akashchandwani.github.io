@@ -1,77 +1,43 @@
 baseURL: "https://akashchandwani.com/"
 title: Akash Chandwani
-theme: PaperMod
+theme: notebook
 
 enableRobotsTXT: true
+# Keep series and tag names in the case they're written in front matter.
+capitalizeListTitles: false
 buildDrafts: false
 buildFuture: false
 buildExpired: false
-
-googleAnalytics: "G-7BMTDR29ZD"
 
 minify:
   disableXML: true
   minifyOutput: true
 
+services:
+  googleAnalytics:
+    ID: "G-7BMTDR29ZD"
+
 params:
-  env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: Akash Chandwani
   description: "A blogging website to share my thoughts and experiences on software technologies and open source tools"
-  keywords: [Blog, Portfolio, PaperMod]
   author: Akash Chandwani
-  # author: ["Me", "You"] # multiple authors
-  DateFormat: "January 2, 2006"
-  defaultTheme: auto
-  disableThemeToggle: false
+  # Shown in the footer of every page.
+  disclaimer: "All opinions here are my own and do not represent my employer."
+  brand: akashchandwani
+  dateFormat: "January 2, 2006"
+  mainSection: blog
+  # Each post links to its source file: editURL + the file's path under content/.
+  editURL: "https://github.com/akashchandwani/akashchandwani.github.io/tree/main/content/"
+  mermaidVersion: "12.4.1"
 
-  ShowReadingTime: true
-  ShowShareButtons: true
-  ShowPostNavLinks: false
-  ShowBreadCrumbs: false
-  ShowCodeCopyButtons: true
-  ShowWordCount: true
-  ShowRssButtonInSectionTermList: true
-  UseHugoToc: true
-  disableSpecial1stPost: false
-  disableScrollToTop: false
-  comments: true
-  hidemeta: false
-  hideSummary: false
-  showtoc: false
-  tocopen: false
-
-  label:
-    text: "👨‍💻 Akash Chandwani"
-    # icon: /assets/icons8-write-96.png
-    # iconHeight: 35
-
-  # profile-mode
-  profileMode:
-    enabled: true # needs to be explicitly set
-    title: Akash Chandwani
-    Subtitle: "Coder. Learner. Builder."
-    imageUrl: "/profile-picture.webp"
-    imageWidth: 150
-    imageHeight: 150
-    imageTitle: Profile Picture
-    buttons:
-      - name: My blogs
-        url: blog
-
-  # home-info mode
-  homeInfoParams:
-    Title: "Hi there \U0001F44B"
-    Content: "My name is Akash Chandwani, Welcome to my personal blog. I share my personal exerperience and learning here which I have gathererd over the years. All views expressed are mine."
-
-  socialIcons:
-    - name: linkedin
-      url: https://www.linkedin.com/in/akashchandwani/
-    - name: credly
-      url: https://www.credly.com/users/akash-chandwani
-    - name: stackoverflow
-      url: https://stackoverflow.com/users/2045648/akash-chandwani
+  social:
     - name: github
       url: https://github.com/akashchandwani
+    - name: linkedin
+      url: https://www.linkedin.com/in/akashchandwani/
+    - name: stackoverflow
+      url: https://stackoverflow.com/users/2045648/akash-chandwani
+    - name: credly
+      url: https://www.credly.com/users/akash-chandwani
     - name: kaggle
       url: https://www.kaggle.com/akashchandwani
     - name: leetcode
@@ -79,62 +45,49 @@ params:
     - name: rss
       url: https://akashchandwani.com/blog/index.xml
 
-  analytics:
-    google:
-      SiteVerificationTag: # TODO: Update Site Verification Tag
+  # Comments come from GitHub Discussions through giscus (https://giscus.app).
+  # They stay hidden until category and categoryId are filled in:
+  # 1. Turn on Discussions for this repository and install the giscus GitHub app.
+  # 2. Pick a discussion category on giscus.app and copy its name and ID here.
+  giscus:
+    repo: akashchandwani/akashchandwani.github.io
+    repoId: R_kgDOIFeD4w
+    category: ""
+    categoryId: ""
 
-  cover:
-    hidden: true # hide everywhere but not in structured data
-    hiddenInList: true # hide on list pages and home
-    hiddenInSingle: true # hide on single page
+taxonomies:
+  tag: tags
+  series: series
 
-  editPost:
-    URL: "https://github.com/akashchandwani/akashchandwani.github.io/tree/main/content"
-    Text: "Suggest Changes" # edit text
-    appendFilePath: true # to append file path to Edit link
-
-  # for search
-  # https://fusejs.io/api/options.html
-  fuseOpts:
-    isCaseSensitive: false
-    shouldSort: true
-    location: 0
-    distance: 1000
-    threshold: 0.2
-    minMatchCharLength: 3
-    limit: 10 # refer: https://www.fusejs.io/api/methods.html#search
-    keys: ["title", "permalink", "summary", "content"]
 menu:
   main:
-    - identifier: blogs
-      name: 📖 Blogs
-      url: /blog
+    - identifier: blog
+      name: blog
+      url: /blog/
       weight: 10
-    - identifier: tags
-      name: 🏷️ tags
-      url: /tags/
+    - identifier: series
+      name: series
+      url: /series/
       weight: 20
-    - identifier: search
-      name: 🔍 Search
-      url: /search/
+    - identifier: tags
+      name: tags
+      url: /tags/
       weight: 30
+    - identifier: search
+      name: search
+      url: /search/
+      weight: 40
 
 pagination:
   pagerSize: 10
 
-# Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
-pygmentsUseClasses: true
 markup:
   highlight:
     noClasses: false
-    # anchorLineNos: true
-    # codeFences: true
-    # guessSyntax: true
-    # lineNos: true
-    # style: monokai
-services:
-  disqus:
-    shortname: akashchandwani-github-io
+  tableOfContents:
+    startLevel: 1
+    endLevel: 3
+
 outputs:
   home: ["HTML", "JSON"]
   section: ["HTML", "RSS"]

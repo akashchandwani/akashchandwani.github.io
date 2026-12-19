@@ -1,0 +1,34 @@
+{{- $version := site.Params.mermaidVersion | default "12.4.1" }}
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@{{ $version }}/dist/mermaid.esm.min.mjs";
+  const root = document.documentElement;
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  // The header switch wins over the system setting; without a choice, follow the system.
+  const isDark = () => (root.dataset.theme || (systemDark.matches ? "dark" : "light")) === "dark";
+  const blocks = [...document.querySelectorAll("pre.mermaid")];
+  blocks.forEach((el) => { el.dataset.source = el.textContent; });
+  async function render() {
+    blocks.forEach((el) => {
+      el.removeAttribute("data-processed");
+      el.textContent = el.dataset.source;
+    });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: isDark() ? "dark" : "neutral",
+      themeVariables: { fontFamily: '"IBM Plex Sans", system-ui, sans-serif' },
+      sankey: { height: 400, width: 600, useMaxWidth: true, linkColor: "gradient", nodeAlignment: "justify" },
+    });
+    await mermaid.run({ nodes: blocks });
+  }
+  let renderedDark = isDark();
+  render();
+  // Redraw only when the effective theme changes, from either the system or the header switch.
+  const rerender = () => {
+    if (isDark() === renderedDark) return;
+    renderedDark = isDark();
+    render();
+  };
+  systemDark.addEventListener("change", rerender);
+  new MutationObserver(rerender).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

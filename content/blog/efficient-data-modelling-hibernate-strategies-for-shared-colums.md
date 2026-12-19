@@ -3,6 +3,7 @@ title: "Efficient Data Modeling: Hibernate Strategies for Shared Columns"
 date: 2021-04-21T14:28:39+05:30
 draft: false
 tags: ["java", "hibernate", "orm"]
+series: ["Java and Spring"]
 ---
 
 # Introduction
@@ -19,7 +20,7 @@ To adhere to the DRY (Don't Repeat Yourself) principle and leverage inheritance,
 
 We'll also use Hibernate's `@MappedSuperclass` annotation on the parent class to map these attributes in classes that inherit from it. The `ParentEntity` class looks like this:
 
-```java {linenos=table,hl_lines=["4-5"],linenostart=1}
+```java {title="ParentEntity.java",linenos=table,hl_lines=["4-5"],linenostart=1}
 import javax.persistence.MappedSuperclass;
 import java.time.Instant;
 
@@ -51,7 +52,7 @@ Now, for any entity that requires these columns in the database, simply extend t
 
 Here's a sample class, Item.java, that inherits the properties from the base class while preserving the database mapping of the common columns:
 
-```java {linenos=table,hl_lines=[5],linenostart=1}
+```java {title="Item.java",linenos=table,hl_lines=[5],linenostart=1}
 import javax.persistence.Entity;
 import javax.persistence.Id;
 

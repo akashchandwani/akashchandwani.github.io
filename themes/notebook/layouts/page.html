@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{- $series := partial "series-info.html" . }}
+{{- $hasToc := and (ne .Params.toc false) (ge (len .Fragments.Identifiers) 2) }}
+<div class="progress" aria-hidden="true"></div>
+<div class="post-layout{{ if not $hasToc }} no-toc{{ end }}">
+  <article class="post">
+    <header class="post-header">
+      {{- with $series.term }}
+      <p class="series-label"><a href="{{ .RelPermalink }}">{{ lower .LinkTitle }}</a> · part {{ $series.pos }} of {{ $series.total }}</p>
+      {{- end }}
+      <h1 class="post-title">{{ .Title }}</h1>
+      <p class="post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.dateFormat | default "January 2, 2006") }}</time>
+        {{- if and (not .Lastmod.IsZero) (gt (.Lastmod.Sub .Date).Hours 720) }}<span aria-hidden="true"> · </span><span>updated {{ .Lastmod.Format (site.Params.dateFormat | default "January 2, 2006") }}</span>{{ end }}
+        <span aria-hidden="true"> · </span><span>{{ .ReadingTime }} min read</span>
+        <span aria-hidden="true"> · </span><span>{{ .WordCount }} words</span>
+        {{- with $.File }}{{ with site.Params.editURL }}<span aria-hidden="true"> · </span><a href="{{ . }}{{ $.File.Path }}">suggest changes</a>{{ end }}{{ end }}
+      </p>
+    </header>
+    {{- if $hasToc }}
+    <details class="toc-inline">
+      <summary>On this page</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{- end }}
+    <div class="prose">
+      {{ .Content }}
+    </div>
+    <footer class="post-footer">
+      {{- with .GetTerms "tags" }}
+      <ul class="post-tags" aria-label="Tags">
+        {{- range . }}<li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}
+      </ul>
+      {{- end }}
+      {{- with $series.term }}
+      <nav class="series-nav" aria-label="More in {{ .LinkTitle }}">
+        {{- with $series.prev }}
+        <a class="series-prev" href="{{ .RelPermalink }}"><small>← previous in {{ lower $series.term.LinkTitle }}</small><span>{{ .Title }}</span></a>
+        {{- else }}<span></span>{{ end }}
+        {{- with $series.next }}
+        <a class="series-next" href="{{ .RelPermalink }}"><small>next in {{ lower $series.term.LinkTitle }} →</small><span>{{ .Title }}</span></a>
+        {{- else }}
+        <a class="series-next" href="{{ $series.term.RelPermalink }}"><small>end of series</small><span>See all of {{ lower $series.term.LinkTitle }}</span></a>
+        {{- end }}
+      </nav>
+      {{- end }}
+      {{- partial "comments.html" . }}
+    </footer>
+  </article>
+  {{- if $hasToc }}
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    {{ .TableOfContents }}
+  </aside>
+  {{- end }}
+</div>
+{{ end }}

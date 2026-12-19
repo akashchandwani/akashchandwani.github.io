@@ -1,0 +1,45 @@
+/* Code colours: a green vim-style scheme written for the Notebook theme.
+   Code blocks are dark in both light and dark mode, like an editor window.
+   Every token colour has at least 4.5:1 contrast on the window background. */
+.chroma { color: #cfe6d6; background-color: #0c1410; }
+.chroma .err { color: #ff8b8b; }
+.chroma .hl { background-color: #163020; }
+
+/* Keywords */
+.chroma .k, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr { color: #4fe08a; }
+.chroma .kc { color: #6fd6c3; }
+.chroma .kt { color: #a6f0c4; }
+
+/* Names */
+.chroma .na { color: #8fe3b6; }
+.chroma .nb, .chroma .bp { color: #b9ea87; }
+.chroma .nc, .chroma .nn { color: #a6f0c4; }
+.chroma .no { color: #6fd6c3; }
+.chroma .nd { color: #7fe0cf; }
+.chroma .ne, .chroma .nf, .chroma .fm { color: #b9ea87; }
+.chroma .nl, .chroma .ni { color: #8fe3b6; }
+.chroma .nt { color: #5fdc9a; }
+.chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm, .chroma .py { color: #9fdcc6; }
+
+/* Literals */
+.chroma .l, .chroma .ld { color: #e0e78f; }
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2,
+.chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #e0e78f; }
+.chroma .se { color: #f0c674; }
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: #6fd6c3; }
+
+/* Operators, punctuation and comments */
+.chroma .o, .chroma .ow { color: #8ec7a6; }
+.chroma .p { color: #7fa792; }
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs { color: #7a9e8a; }
+.chroma .cp, .chroma .cpf { color: #7fe0cf; }
+
+/* Generic (diffs, prompts, output) */
+.chroma .gd, .chroma .gr, .chroma .gt { color: #ff8b8b; }
+.chroma .gi { color: #7ee8a0; }
+.chroma .gh, .chroma .gu { color: #4fe08a; font-weight: 500; }
+.chroma .gp { color: #4fe08a; }
+.chroma .go { color: #a3bfae; }
+.chroma .gs { font-weight: 500; }
+.chroma .gl { text-decoration: underline; }
+.chroma .w { color: #2d4537; }

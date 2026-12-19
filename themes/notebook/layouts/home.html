@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="page">
+  {{- partial "page-header.html" (dict "cwd" "~/blog" "cmd" "ls -t" "title" "Latest posts") }}
+  {{- $posts := where site.RegularPages "Section" (site.Params.mainSection | default "blog") }}
+  {{- $pager := .Paginate $posts }}
+  <ul class="entries">
+    {{- range $pager.Pages }}
+      {{- partial "post-entry.html" . }}
+    {{- end }}
+  </ul>
+  {{- partial "pager.html" . }}
+</div>
+{{ end }}

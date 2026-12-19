@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="page">
+  {{- partial "page-header.html" (dict "cwd" (printf "~/%s" .Section) "cmd" "ls" "title" .Title "lead" .Description) }}
+  {{- $pager := .Paginate .RegularPages }}
+  <ul class="entries">
+    {{- range $pager.Pages }}
+      {{- partial "post-entry.html" . }}
+    {{- end }}
+  </ul>
+  {{- partial "pager.html" . }}
+  {{- with .OutputFormats.Get "rss" }}
+  <p class="feed-hint"><a href="{{ .RelPermalink }}">subscribe via rss</a></p>
+  {{- end }}
+</div>
+{{ end }}

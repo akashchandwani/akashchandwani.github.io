@@ -1,0 +1,18 @@
+{{- /* Returns the page's series: its term, position, length and neighbours. Empty dict when the page is in no series. */ -}}
+{{- $info := dict -}}
+{{- with .GetTerms "series" -}}
+  {{- $term := index . 0 -}}
+  {{- $pages := $term.Pages.ByDate -}}
+  {{- $pos := 0 -}}
+  {{- $prev := false -}}
+  {{- $next := false -}}
+  {{- range $i, $p := $pages -}}
+    {{- if eq $p.RelPermalink $.RelPermalink -}}
+      {{- $pos = add $i 1 -}}
+      {{- if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end -}}
+      {{- if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $info = dict "term" $term "pos" $pos "total" (len $pages) "prev" $prev "next" $next -}}
+{{- end -}}
+{{- return $info -}}

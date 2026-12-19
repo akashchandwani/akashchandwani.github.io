@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="page">
+  {{- $plural := .Data.Plural }}
+  {{- if eq $plural "series" }}
+    {{- partial "page-header.html" (dict "cwd" "~/series" "cmd" "ls" "title" "Series" "lead" "Posts that build on each other, best read in order.") }}
+    <ul class="series-list">
+      {{- range .Pages.ByTitle }}
+      <li class="series-card">
+        <h2 class="series-card-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+        <ol class="series-card-parts">
+          {{- range .Pages.ByDate }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{- end }}
+        </ol>
+      </li>
+      {{- end }}
+    </ul>
+  {{- else }}
+    {{- partial "page-header.html" (dict "cwd" (printf "~/%s" $plural) "cmd" "ls" "title" (.Title | strings.FirstUpper)) }}
+    <ul class="term-cloud">
+      {{- range .Data.Terms.Alphabetical }}
+      <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<span class="term-count">{{ .Count }}</span></a></li>
+      {{- end }}
+    </ul>
+  {{- end }}
+</div>
+{{ end }}

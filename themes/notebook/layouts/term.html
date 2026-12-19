@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="page">
+  {{- $plural := .Data.Plural }}
+  {{- if eq $plural "series" }}
+    {{- partial "page-header.html" (dict "cwd" "~/series" "cmd" (printf "cat %s" .Data.Term) "title" .Title "lead" (printf "A series in %d parts. Start at part 1." (len .Pages))) }}
+    {{- $pager := .Paginate .Pages.ByDate }}
+    <ol class="entries entries-numbered">
+      {{- range $pager.Pages }}
+        {{- partial "post-entry.html" . }}
+      {{- end }}
+    </ol>
+  {{- else }}
+    {{- partial "page-header.html" (dict "cwd" (printf "~/%s" $plural) "cmd" (printf "grep -l %s" .Data.Term) "title" (printf "#%s" .Title)) }}
+    {{- $pager := .Paginate .Pages }}
+    <ul class="entries">
+      {{- range $pager.Pages }}
+        {{- partial "post-entry.html" . }}
+      {{- end }}
+    </ul>
+  {{- end }}
+  {{- partial "pager.html" . }}
+  <p class="feed-hint"><a href="{{ (site.GetPage (printf "/%s" $plural)).RelPermalink }}">← all {{ $plural }}</a></p>
+</div>
+{{ end }}

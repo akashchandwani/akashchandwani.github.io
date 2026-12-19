@@ -1,0 +1,13 @@
+{{- $series := partial "series-info.html" . }}
+<li class="entry">
+  <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <div class="entry-body">
+    <h2 class="entry-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="entry-summary">{{ .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 190 }}</p>
+    <p class="entry-meta">
+      {{- with $series.term }}<a class="entry-series" href="{{ .RelPermalink }}">{{ lower .LinkTitle }} {{ $series.pos }}/{{ $series.total }}</a><span aria-hidden="true"> · </span>{{ end -}}
+      <span>{{ .ReadingTime }} min read</span>
+      {{- with .GetTerms "tags" }}<span aria-hidden="true"> · </span><span class="entry-tags">{{ range $i, $tag := . }}{{ if $i }} {{ end }}<a href="{{ $tag.RelPermalink }}">#{{ $tag.LinkTitle }}</a>{{ end }}</span>{{ end -}}
+    </p>
+  </div>
+</li>

@@ -3,6 +3,7 @@ title: "Effective Version Management of Programming Languages on Local Machines"
 date: 2024-12-12T12:56:07+05:30
 draft: false
 tags: ["version-management", "software-installation", "programming", "developer-tools"]
+series: ["Developer environment"]
 ---
 
 Managing multiple versions of programming languages on your local machine can be a challenging task, especially with the frequent releases of new versions. Different projects often require specific versions of a programming language to build and run correctly. Therefore, efficient version management is crucial for any developer working on diverse projects. This blog post will guide you through the best practices for managing various programming language versions, allowing you to focus more on development and less on configuration.
@@ -13,7 +14,7 @@ In this blog post, we will explore various `version management tools` that can h
 | ---------------------------- | -------------------------- |
 | Java, Groovy, Scala, Sbt     | [SDKMAN](https://sdkman.io/) |
 | Python                       | [pyenv](https://github.com/pyenv/pyenv) |
-| Golang                       | [gvm](https://github.com/moovweb/gvm) |
+| Golang                       | [goenv](https://github.com/go-nv/goenv) |
 | NodeJs                       | [nvm](https://github.com/nvm-sh/nvm) |
 
 # Version Managers
@@ -87,27 +88,33 @@ pyenv global <python_version>
 
 ## Go Version Management
 
-The `gvm` (Go Version Manager) tool is useful for managing different versions of Go.
+For Go, [goenv](https://github.com/go-nv/goenv) lets you install several versions of Go side by side and switch between them, much like pyenv does for Python.
 
-To install `gvm`, run:
+To install `goenv`, run:
 ```bash
 brew update
 brew install goenv
 ```
 
-To list the versions of Go installed via gvm, run:
+Then load `goenv` in your shell, so the Go version it selects is the one on your `PATH`. For zsh, run:
 ```bash
-gvm list
+echo 'eval "$(goenv init -)"' >> ~/.zshrc
+```
+For bash, add the same line to `~/.bash_profile` instead. Open a new terminal afterwards.
+
+To list the versions of Go installed via goenv, run:
+```bash
+goenv versions
 ```
 
 To install a specific version of Go, run:
 ```bash
-gvm install go<go_version>
+goenv install <go_version>
 ```
 
 To set a default version of Go, run:
 ```bash
-gvm use go<go_version> --default
+goenv global <go_version>
 ```
 
 ## Node.js / JavaScript Version Management

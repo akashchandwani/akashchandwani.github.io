@@ -1,0 +1,14 @@
+{{- $page := . }}
+<header class="site-header">
+  <a class="brand" href="{{ "/" | relURL }}" rel="home">{{ site.Params.brand | default (lower site.Title) }}</a>
+  <nav class="site-nav" aria-label="Main">
+    {{- range site.Menus.main }}
+      {{- $url := .URL | relURL }}
+      {{- $active := strings.HasPrefix $page.RelPermalink $url }}
+      <a href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+  {{- /* The theme switch works only with JavaScript, so it starts hidden and main.js shows it. */}}
+  <button class="theme-toggle" type="button" hidden>theme: <span class="theme-state">auto</span></button>
+  <span id="theme-status" class="sr-only" role="status"></span>
+</header>

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="page">
+  {{- partial "page-header.html" (dict "cwd" "~/blog" "cmd" "grep -ri" "title" "Search") }}
+  <form class="search-form" role="search" action="" onsubmit="return false">
+    <label class="search-label" for="search-input"><span class="prompt" aria-hidden="true">$</span> grep -ri</label>
+    <input id="search-input" class="search-input" type="search" name="q" autocomplete="off" spellcheck="false"
+      placeholder="virtual threads" aria-describedby="search-status"
+      data-index="{{ with site.Home.OutputFormats.Get "json" }}{{ .RelPermalink }}{{ end }}">
+  </form>
+  <p id="search-status" class="search-status" role="status" aria-live="polite">Type to search all posts. Put words in quotes to match a phrase. Press <kbd>/</kbd> from any page to jump here.</p>
+  <ul id="search-results" class="entries search-results"></ul>
+  <noscript><p>Search needs JavaScript. Browse <a href="{{ "tags/" | relURL }}">tags</a> or <a href="{{ "series/" | relURL }}">series</a> instead.</p></noscript>
+</div>
+{{ end }}

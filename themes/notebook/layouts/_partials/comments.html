@@ -1,0 +1,36 @@
+{{- /* giscus comments, backed by GitHub Discussions. Rendered only once every ID is configured.
+  The script tag is built in JS so giscus loads in the theme chosen with the header switch; main.js posts later switches to it. */ -}}
+{{- with site.Params.giscus }}
+  {{- if and .repo .repoId .category .categoryId (ne $.Params.comments false) }}
+    {{- $config := dict
+      "repo" .repo
+      "repo-id" .repoId
+      "category" .category
+      "category-id" .categoryId
+      "mapping" "pathname"
+      "strict" "1"
+      "reactions-enabled" "1"
+      "emit-metadata" "0"
+      "input-position" "top"
+      "lang" "en"
+      "loading" "lazy"
+    }}
+<section class="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title" class="comments-title">Comments</h2>
+  <script>
+    (function () {
+      var config = {{ $config | jsonify | safeJS }};
+      var theme = document.documentElement.dataset.theme;
+      config.theme = theme === "light" || theme === "dark" ? theme : "preferred_color_scheme";
+      var script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.crossOrigin = "anonymous";
+      script.async = true;
+      Object.keys(config).forEach(function (key) { script.setAttribute("data-" + key, config[key]); });
+      document.currentScript.parentNode.appendChild(script);
+    })();
+  </script>
+  <noscript>Comments need JavaScript, or read them in <a href="https://github.com/{{ .repo }}/discussions">GitHub Discussions</a>.</noscript>
+</section>
+  {{- end }}
+{{- end }}

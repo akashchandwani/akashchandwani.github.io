@@ -7,7 +7,7 @@
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
-		"ghcr.io/devcontainers/features/hugo:1": {"extended": true},
+		"ghcr.io/devcontainers/features/hugo:1": {"extended": true, "version": "0.172.3"},
 		"ghcr.io/prulloac/devcontainer-features/pre-commit:1": {}
 	},
 

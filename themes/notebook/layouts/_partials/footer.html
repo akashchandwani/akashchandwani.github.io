@@ -1,0 +1,20 @@
+<footer class="site-footer">
+  <div class="footer-about">
+    <p class="footer-copy">© {{ now.Year }} {{ site.Params.author | default site.Title }}</p>
+    {{- with site.Params.disclaimer }}
+    <p class="footer-disclaimer">{{ . }}</p>
+    {{- end }}
+    {{- /* vi keys need JavaScript, so this starts hidden and main.js shows it. */}}
+    <p class="footer-keys" hidden>
+      <button type="button" class="keys-toggle">vi keys: <span class="keys-state">on</span></button>
+      <span class="keys-help"><kbd>j</kbd> <kbd>k</kbd> move · <kbd>o</kbd> open · <kbd>gg</kbd> <kbd>G</kbd> top, bottom · <kbd>/</kbd> search</span>
+    </p>
+  </div>
+  {{- with site.Params.social }}
+  <ul class="footer-links" aria-label="Elsewhere">
+    {{- range . }}
+    <li><a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} rel="me noopener"{{ end }}>{{ .name }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</footer>

@@ -1,0 +1,6 @@
+{{- /* Usage: partial "page-header.html" (dict "cwd" "~/blog" "cmd" "ls -t" "title" "Latest posts" "lead" "") */ -}}
+<header class="page-header">
+  <p class="cmd" aria-hidden="true"><span class="cwd">{{ .cwd }}</span> <span class="prompt">$</span> {{ .cmd }}</p>
+  <h1 class="page-title">{{ .title }}</h1>
+  {{- with .lead }}<p class="page-lead">{{ . }}</p>{{ end }}
+</header>
