@@ -45,23 +45,23 @@ There is a famous saying — *Prevention is better than cure*. Similarly it’s 
 1. Install gitleaks on your system. (Refer step 1 in scenario 1)
 2. Open terminal and go to the source code repository you want to inspect for any secrets. `cd <path-to-your-source-code-repository>`
 3. Run the following command to find any secrets in your code changes — `gitleaks protect` . (Note: Secrets in untracked files are not detected in this step)
-4. Run the following command to find the details the secrets in your code changes— `gitleaks protect -v`
+4. Run the following command to find details of the secrets in your code changes— `gitleaks protect -v`
 5. Remove any secrets that were detected in step 3 and step 4.
 6. Move your code changes to staging area by using the command — `git add <files-to-add-to-staging-environment>`. Use `git add .` to move all code changes to the staging area.
 7. Run the following command to find if there are any secrets in the staging area in your git repository — `gitleaks protect --staged`
-8. Run the following command to find the details if there are secrets in the staging area — `gitleaks protect --staged -v`
+8. Run the following command to find details of the secrets in the staging area — `gitleaks protect --staged -v`
 9.  If there were any secrets detected in step 7 and step 8. Remove the secrets and add the changes back to the staging area.
 
 ## Scenario 3:
 
-***I want to automate the process of checking secret in my code changes in before I commit it***
+***I want to automate the process of checking for secrets in my code changes before I commit them***
 
 In this scenario, what we want to automate the process mentioned in scenario 2. As a human we are prone to making mistakes, and sometimes we might forget to check if we are adding secrets in our commits. For this, we can add `gitleaks protect --staged -v` command in our pre-commit hook file. Follow the steps:
 
 1. Install gitleaks in your system. (Refer step 1 in scenario 1)
 2. Open terminal and go to the source code repository you want to inspect for any secrets. `cd <path-to-your-source-code-repository>`
 3. Rename the `pre-commit.sample` file in your `.git/hooks` folder to pre-commit using the command — `mv .git/hooks/pre-commit.sample .git/hooks/pre-commit`
-4. Make sure the file has executing permission by running the following command — `chmod +x .git/hooks/pre-commit`
+4. Make sure the file has executable permission by running the following command — `chmod +x .git/hooks/pre-commit`
 5. Open the pre-commit file in your preferred editor and add the following line at the end of the file — `exec gitleaks protect --staged -v`
 
 Instead of step 5, you can also choose to use the pre-commit script provided by the gitleaks community. For this, replace the content in your pre-commit file with the content with [this](https://github.com/zricethezav/gitleaks/blob/master/scripts/pre-commit.py).
@@ -75,11 +75,11 @@ In the previous scenario we have automated the process of detecting secrets befo
 
 1. Install pre-commit using one of the following ways mentioned [here](https://pre-commit.com/#installation).
 2. Open terminal and go to the source code repository you want to inspect for any secrets. `cd <path-to-your-source-code-repository>`
-3. Create a `.pre-commit-config.yaml`. Mac and linux users can use `touch` command for it — `touch .pre-commit-config.yaml`
+3. Create a `.pre-commit-config.yaml`. macOS and Linux users can use the `touch` command for it — `touch .pre-commit-config.yaml`
 4. Add the content into the file from [here](https://gist.github.com/akashchandwani/4665bb3e211fed6197eb048ce756886a) or from the code in code reference section below.
 5. Update the version of gitleaks in the file using the following command — `pre-commit autoupdate`
 6. Install the pre-commit in your pre-commit hooks using the following command — `pre-commit install`
-7. Now when ever you commit, the `pre-commit` hook installed in your repository will check if any secrets are present in your changes. You will just need to make sure every of developer installs pre-commit using the step 1 and installs pre-commit using the command in step 7.
+7. Now whenever you commit, the `pre-commit` hook installed in your repository will check if any secrets are present in your changes. You will just need to make sure every developer installs pre-commit using step 1 and installs pre-commit using the command in step 7.
 
 ### Code Reference:
 `pre-commit-config.yml` file used in step 4.
@@ -94,11 +94,11 @@ repos:
 
 ## Scenario 5:
 
-***What if my team mate does not update his/her pre-commit hook file and checks-in a secret***
+***What if my teammate does not update his/her pre-commit hook file and checks in a secret***
 
-Well, mistakes can happen from anyone. Also, you can’t make sure if every developer in your team has updated his/her pre-commit config. They can be ignorant and not follow the steps. The best way to make sure that secrets are not checked-in is at the entry point of your remote source code repository i.e., to scan the project once anyone pushes the code to the source code repository. This can be achieved by running `gitleaks detect` command in your remote source code repository when ever a code is checked into the repository. This can be configured via various CI tools.
+Well, mistakes can happen to anyone. Also, you can’t make sure that every developer on your team has updated their pre-commit config. They can be ignorant and not follow the steps. The best way to make sure that secrets are not checked in is at the entry point of your remote source code repository, i.e., to scan the project whenever anyone pushes code to the source code repository. This can be achieved by running the `gitleaks detect` command in your remote source code repository whenever code is checked into the repository. This can be configured via various CI tools.
 
-If your remote source code is in Github and you use `Github Actions` for your CI process, you can use [gitleaks in Github Actions](https://github.com/gitleaks/gitleaks-action) to detect any leaks from your repository.
+If your remote source code is in GitHub and you use `GitHub Actions` for your CI process, you can use [Gitleaks in GitHub Actions](https://github.com/gitleaks/gitleaks-action) to detect any leaks from your repository.
 
 ## Scenario 6:
 
@@ -111,4 +111,4 @@ Yes absolutely. You can use Gitleaks with any source code repository even if it�
 
 # Conclusion:
 
-In this blog we have seen various scenarios on how to we can use gitleaks to detect and protect our source code from accidental leaks. In my next blog I will write on how to remove secrets from your source code repository if you have detected it. Don’t forget to follow to stay updated… :)
+In this blog we have seen various scenarios for how we can use Gitleaks to detect and protect our source code from accidental leaks. In my next blog I will write about how to remove secrets from your source code repository if you have detected them. Don’t forget to follow to stay updated… :)

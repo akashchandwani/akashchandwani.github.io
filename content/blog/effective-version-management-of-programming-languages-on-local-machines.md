@@ -15,7 +15,7 @@ In this blog post, we will explore various `version management tools` that can h
 | Java, Groovy, Scala, Sbt     | [SDKMAN](https://sdkman.io/) |
 | Python                       | [pyenv](https://github.com/pyenv/pyenv) |
 | Golang                       | [goenv](https://github.com/go-nv/goenv) |
-| NodeJs                       | [nvm](https://github.com/nvm-sh/nvm) |
+| Node.js                      | [nvm](https://github.com/nvm-sh/nvm) |
 
 # Version Managers
 
